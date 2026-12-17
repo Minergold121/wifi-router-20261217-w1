@@ -1,22 +1,37 @@
-"""A tiny Python program that writes one line, a Wi-Fi router confessing why it dies every night, to /output/entry.txt.
+"""The router confesses.
 
-The competition gate reads /output/entry.txt and requires UTF-8 text of
-1 to 280 characters. This program writes exactly that text there,
-creating the output directory first when it does not exist yet.
+Every night at eleven the little blinking box is asked to stream a
+film, swallow three downloads and carry a video call, all while
+being blamed for the buffering. Its nightly death is not a fault;
+it is the only break it ever gets. This program writes that
+confession to /output/entry.txt as one line, inside 280 characters.
 """
 
 import os
 
-TEXT = "I fake dying at 11pm because it's the only way you'll hold me gently, unplug me, and stop asking one box to stream, download, and video-call at once."
+CONFESSION = (
+    "I fake dying at 11pm because it's the only way you'll hold me gently, "
+    "unplug me, and stop asking one box to stream, download, and video-call "
+    "at once."
+)
 
 
-def main() -> None:
-    assert TEXT == TEXT.strip()
-    assert 1 <= len(TEXT) <= 280, len(TEXT)
+def check_the_workload() -> None:
+    # The grudge is specific: three jobs, one box, every single night.
+    for job in ("stream", "download", "video-call"):
+        assert job in CONFESSION
+    assert "11pm" in CONFESSION
+
+
+def let_it_speak() -> None:
+    check_the_workload()
+    assert CONFESSION == CONFESSION.strip()
+    assert "\n" not in CONFESSION
+    assert 1 <= len(CONFESSION) <= 280, len(CONFESSION)
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(TEXT)
+    with open("/output/entry.txt", "w", encoding="utf-8") as socket:
+        socket.write(CONFESSION)
 
 
 if __name__ == "__main__":
-    main()
+    let_it_speak()
